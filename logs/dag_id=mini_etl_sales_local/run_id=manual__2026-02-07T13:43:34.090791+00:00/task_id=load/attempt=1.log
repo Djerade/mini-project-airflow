@@ -1,0 +1,42 @@
+[2026-02-07T13:43:44.414+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: mini_etl_sales_local.load manual__2026-02-07T13:43:34.090791+00:00 [queued]>
+[2026-02-07T13:43:44.419+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: mini_etl_sales_local.load manual__2026-02-07T13:43:34.090791+00:00 [queued]>
+[2026-02-07T13:43:44.419+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 1
+[2026-02-07T13:43:44.440+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): load> on 2026-02-07 13:43:34.090791+00:00
+[2026-02-07T13:43:44.445+0000] {standard_task_runner.py:60} INFO - Started process 199322 to run task
+[2026-02-07T13:43:44.447+0000] {standard_task_runner.py:87} INFO - Running: ['airflow', 'tasks', 'run', 'mini_etl_sales_local', 'load', 'manual__2026-02-07T13:43:34.090791+00:00', '--job-id', '28', '--raw', '--subdir', 'DAGS_FOLDER/etl_sales_dag.py', '--cfg-path', '/tmp/tmp7grjtj_4']
+[2026-02-07T13:43:44.448+0000] {standard_task_runner.py:88} INFO - Job 28: Subtask load
+[2026-02-07T13:43:44.492+0000] {task_command.py:423} INFO - Running <TaskInstance: mini_etl_sales_local.load manual__2026-02-07T13:43:34.090791+00:00 [running]> on host perfect-ThinkPad-E15
+[2026-02-07T13:43:44.562+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='mini_etl_sales_local' AIRFLOW_CTX_TASK_ID='load' AIRFLOW_CTX_EXECUTION_DATE='2026-02-07T13:43:34.090791+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-02-07T13:43:34.090791+00:00'
+[2026-02-07T13:43:44.563+0000] {logging_mixin.py:188} INFO - ✅Loading data...
+[2026-02-07T13:43:44.573+0000] {logging_mixin.py:188} WARNING - /home/perfect/airflow/scripts/load.py:14 UserWarning: pandas only supports SQLAlchemy connectable (engine/connection) or database string URI or sqlite3 DBAPI2 connection. Other DBAPI2 objects are not tested. Please consider using SQLAlchemy.
+[2026-02-07T13:43:44.574+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/home/perfect/airflow/scripts/load.py", line 14, in load_data
+    df.to_sql("sales_summary", engine, if_exists="replace", index=False)
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/util/_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/core/generic.py", line 3109, in to_sql
+    return sql.to_sql(
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 2840, in to_sql
+    table.create()
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 986, in create
+    if self.exists():
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 972, in exists
+    return self.pd_sql.has_table(self.name, self.schema)
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 2855, in has_table
+    return len(self.execute(query, [name]).fetchall()) > 0
+  File "/home/perfect/Bureau/mini-project-airflow/env/lib/python3.10/site-packages/pandas/io/sql.py", line 2662, in execute
+    cur = self.con.cursor()
+AttributeError: 'Engine' object has no attribute 'cursor'
+[2026-02-07T13:43:44.579+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=mini_etl_sales_local, task_id=load, execution_date=20260207T134334, start_date=20260207T134344, end_date=20260207T134344
+[2026-02-07T13:43:44.595+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 28 for task load ('Engine' object has no attribute 'cursor'; 199322)
+[2026-02-07T13:43:44.619+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-02-07T13:43:44.629+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,13 +1,18 @@
 import pandas as pd
-from sqlalchemy import create_engine
 from pathlib import Path
 
-DATA_PATH = Path.home() / "airflow" / "data"
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_PATH = BASE_DIR / "data"
 
 def load_data():
-    engine = create_engine(
-        "postgresql+psycopg2://parfait:parfait@localhost:5432/airflow_db"
-    )
+    input_file = DATA_PATH / "transformed.csv"
+    output_file = DATA_PATH / "final_sales.csv"
 
-    df = pd.read_csv(DATA_PATH / "transformed.csv")
-    df.to_sql("sales_summary", engine, if_exists="replace", index=False)
+    if not input_file.exists():
+        raise FileNotFoundError(f"{input_file} n'existe pas")
+
+    df = pd.read_csv(input_file)
+
+    df.to_csv(output_file, index=False)
+
+    print("✅ Données chargées avec succès")
